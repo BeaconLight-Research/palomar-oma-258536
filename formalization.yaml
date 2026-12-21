@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OMA S_mo_258536: Kasteleyn–Temperley–Fisher Identity K₁(n) = 1"
+  description: >-
+    Self-contained Lean 4 / Mathlib formalization of the Kasteleyn–Temperley–Fisher trigonometric product identity K₁(n) = ∏_{l=1}^n 4 cos²(πl / (2n + 1)) = 1 for all n ∈ ℕ.
+  authors:
+    - "Drew Garman (@idirectships)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Drew Garman (@idirectships)"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05A19", "11C08"]
+
+sources:
+  - title: "Kasteleyn–Temperley–Fisher Identity K₁(n) = 1 (MathOverflow #258536)"
+    type: "website"
+    location: "https://mathoverflow.net/questions/258536"
+    relationship: "formalizes"
+    note: "Mathematical statement formalized as OMA.S_mo_258536.main."
+    author_endorsement: "n/a"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves OMA.S_mo_258536.main completely with zero sorries, zero native_decide, and only
+    standard Lean axioms [propext, Classical.choice, Quot.sound].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "Lean 4 / Mathlib interactive proof development"
+      tool_setup: "AI-assisted proof engineering verified with Lean 4.35.0 kernel and Mathlib"
+  notes: >-
+    Theorem statement reproduces OMA.S_mo_258536.main verbatim; proof is machine-checked by
+    Lean 4.35.0 kernel under lake --wfail build.
+
+fidelity:
+  divergences: "None. Exact signature match to OMA.S_mo_258536.main."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Drew Garman"
+  notes: >-
+    Verified zero warnings/errors under lake --wfail build OMA258536 Solution, exact type match
+    between Challenge and Solution, and #print axioms strictly [propext, Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "OMA.S_mo_258536"
+  statements:
+    - source: "MathOverflow #258536 / OMA S_mo_258536.main"
+      lean: "OMA.S_mo_258536.main"
+      module: "OMA258536"
+      status: "proved"
+      note: "Reduces `K 1 n` to `∏_{l=1}^n 4 cos²(πl/(2n+1))`, lifts to ℂ with a primitive (2n+1)-th root of unity ζ, pairs factors `(1 + ζ^l)(1 + ζ^{2n+1-l})`, and evaluates `X^{2n+1} - 1 = ∏_{k=0}^{2n} (X - ζ^k)` at `X = -1`."
+
+acknowledgements: "Built with Lean 4 and Mathlib."
